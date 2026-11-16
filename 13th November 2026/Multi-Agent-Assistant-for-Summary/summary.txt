@@ -1,0 +1,5 @@
+- Four AI models launched this week and 20 in the past month, with Gemini 4 Hydrogen released on Nov 12, 2026 (ArtificialWatch).  
+- The AI Model Tracker confirms each new model’s status via two independent reviewers, covering both frontier commercial families and open‑weight challengers (The AI News).  
+- 2026’s leading AI models are classified into three groups: foundation models (broad‑purpose data), reasoning models (multi‑step logic), and multimodal models (text, image, video, audio) (AIComparison).  
+- The AI Model Release Timeline tracks 59 models in 2026, listing official release dates, per‑token pricing, and provider links; upcoming models are added only after primary‑source verification (Capital & Compute).  
+- Live prediction‑market odds are provided for newly shipped models, indicating market expectations for future AI releases (ArtificialWatch).
