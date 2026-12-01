@@ -1,0 +1,60 @@
+name: azure-employee-demo
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: employees
+      POSTGRES_USER: employeeapp
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Create .env and set DB_PASSWORD first}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U employeeapp -d employees"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [appnet]
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: employees
+      DB_USER: employeeapp
+      DB_PASSWORD: ${DB_PASSWORD:?Create .env and set DB_PASSWORD first}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks: [appnet]
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 5s
+    ports:
+      - "${APP_PORT:-80}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [appnet]
+
+networks:
+  appnet:
+
+volumes:
+  pgdata:

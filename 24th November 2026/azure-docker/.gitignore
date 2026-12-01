@@ -1,0 +1,10 @@
+.env
+backend/wheels/*.whl
+backend/wheels/verified-wheels.json
+backend/wheels/*.partial
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.vite/
+.DS_Store

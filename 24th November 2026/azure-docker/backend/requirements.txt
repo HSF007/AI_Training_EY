@@ -1,0 +1,7 @@
+# Pinned training-lab dependencies. All wheels are fetched by scripts/fetch_wheels_ipv4.py
+# over curl -4 and installed offline during the Docker image build.
+fastapi==0.128.2
+uvicorn==0.48.0
+SQLAlchemy==2.0.50
+psycopg[binary]==3.2.13
+pydantic[email]==2.13.5
